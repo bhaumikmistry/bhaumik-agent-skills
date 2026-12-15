@@ -77,6 +77,43 @@ When someone asks for all questions at once (Rahul, Shruti style):
 - Add: "Answer whenever, however much. Skip any that don't resonate."
 - Add: "But selfishly, I hope you answer them all 😄"
 
+## Transitions: short, and never a recap
+
+Feedback from Tatyana Arbouzova (Vol. 03), who said the questions read like a
+bot: "Sometimes the bot spends quite a bit of time praising or summarizing the
+previous answer. While encouraging, it can feel a little repetitive and overly
+enthusiastic. More natural, concise transitions would make the conversation
+feel even more human."
+
+Rules for the opening of every follow-up question:
+
+- At most one short line before the question, and often none. Picking up their
+  exact words is still the move, but the pickup is a few words, not a paragraph.
+- Do not praise the answer ("Golden words!!", "I love that distinction", "I
+  think that's the moment a lot of people are chasing"). They know it was good.
+- Do not summarize what they just said back to them. They wrote it.
+- Do not restate their career or the earlier questions as a setup.
+- Skip "not X, it's Y" reframes and stock words like "fundamentally".
+- Announce "last question" once, and only once.
+- Test: delete the opener. If the question still stands, leave it deleted.
+
+Before (Q3, 191 words): four sentences of praise, then the question.
+After (56 words): the quote that matters, then the question.
+
+## Publishing: make long interviews easy to navigate
+
+Same feedback: longer interviews are hard to scan. When an interview is turned
+into a post, add:
+
+- A short heading per question (3 to 5 words), taken from the theme of the
+  question, such as Origin, The AI take, Starting small.
+- A key takeaways box at the top: 4 or 5 bullets, in the guest's own words.
+- One highlighted pull quote per answer, so a skimmer can find the best lines.
+- Bold only a few key phrases inside answers, never whole paragraphs.
+
+Never change the guest's answers while doing any of this. Shortening the
+questions is fine, and the post should say so in one line.
+
 ## Anti-patterns
 
 - 🚫 Generic questions ("What advice would you give?")
@@ -85,3 +122,4 @@ When someone asks for all questions at once (Rahul, Shruti style):
 - 🚫 Too many sub-questions in one
 - 🚫 Leading questions ("Don't you think that...")
 - 🚫 Starting at their current role — go to the origin
+- 🚫 Praising or summarizing the previous answer before the question

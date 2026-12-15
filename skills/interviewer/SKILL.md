@@ -47,3 +47,5 @@ Helps run the Zero Token, All Human async interview series. Drafts outreach, cra
 - Keep emails short — no walls of text
 - Always check existing interview file before drafting anything
 - Reference data in [data/target-list.md](data/target-list.md) for pipeline status
+- Keep transitions between questions to one short line or none: no praise, no recap of their answer (see question-craft.md)
+- When publishing, add headings, key takeaways and pull quotes, and never change their answers
