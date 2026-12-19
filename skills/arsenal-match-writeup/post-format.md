@@ -35,13 +35,33 @@ tags: [arsenal, premier-league, christos-tzolis, kai-havertz]
 
 ## Images
 
-Only URLs that have been seen to resolve. Real Arsenal CDN links look like:
+Only URLs that have been seen to resolve. Never write a path by hand. Two real
+shapes exist on arsenal.com, both fine:
 
 ```
 https://www.arsenal.com/sites/default/files/styles/large/public/images/GettyImages-2233029167_yjd52c2n.jpg?auto=webp&itok=xVM0yowk
+https://assets.arsenal.com/prod/images/large_landscape/131cfa7dd629-london-england-martin-odegaard-of-arsenal-celebrates-scoring-his-teams-second-g.webp
 ```
 
-The `itok` token is the tell. A tidy-looking path such as `.../images/kai_havertz_celebration.jpg?auto=webp` is invented and will 404. `arsenal.com` refuses automated fetches, so the URLs have to come from the person writing, and a post with no images is fine. If there are no images, there is no credits line either.
+A tidy-looking invented path such as `.../images/kai_havertz_celebration.jpg?auto=webp`
+has no token and no hash, and will 404.
+
+**`curl` on an arsenal.com article page gets refused. `WebFetch` does not.**
+Fetch the match's own report page (`https://www.arsenal.com/news/report-<slug>`,
+found by searching `arsenal.com "Report:" <team> <score> <team> <date>`) and
+ask it to list every image on the page hosted on `assets.arsenal.com`, in
+order. The report, the celebration shots, and Arteta's reaction are usually
+the first three or four. Everything after that is boilerplate: U21 reports,
+"related articles," the same two or three thumbnails on every single match
+page (`dc69687a9735-gettyimages-2310328623`, `668b619b09a4-...david-horseman`,
+`29fd0b38a630-...harriman-annous`, `490ad4f6d97b-...ife-ibrahim` have all shown
+up on reports for completely unrelated matches). Skip those. Then `curl -o
+/dev/null -w '%{http_code}'` every URL before it goes in the post, because the
+list WebFetch returns is a transcription and transcriptions typo filenames.
+
+If the person writing has pasted real URLs, those are just as good and need
+the same 200 check. If neither route turns up anything, a post with no images
+is fine. If there are no images, there is no credits line either.
 
 ## A worked example
 
