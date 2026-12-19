@@ -92,4 +92,4 @@ Check the post itself, `/blog`, `/sports`, and `/projects/gooner-tracker?season=
 - No em dashes anywhere, in posts or commit messages.
 - No Claude attribution line in commits or pull request bodies.
 - Fixture dates are plain `YYYY-MM-DD`, which `new Date()` reads as UTC. Build dates from their parts or every date on the page renders a day early west of Greenwich.
-- Only use image URLs you have seen resolve. Arsenal's CDN paths carry a signing token, and a path without one is a broken image. No images is better than invented ones, and a credits line with no images above it is worse than either.
+- Only use image URLs you have seen resolve with a 200. `WebFetch` on an arsenal.com match report page works where a bare `curl` on the same page gets refused, so search `arsenal.com "Report:" <team> <score> <team> <date>` and ask it to list the `assets.arsenal.com` images in order rather than assuming none are reachable. See post-format.md for which of those are match-specific and which are boilerplate repeated across every report.
