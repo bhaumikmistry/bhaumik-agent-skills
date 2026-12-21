@@ -1,0 +1,271 @@
+{
+ "owner": "Jane Doe",
+ "handle": "jdoe",
+ "year": "2026",
+ "feedback_url": "https://example.com/feedback",
+ "feedback_label": "example.com/feedback",
+ "cr_base": "https://example.com/reviews/",
+ "data_as_of": "Dec 1",
+ "data_as_of_iso": "2026-12-01",
+ "home_title": "Jane Doe: what I worked on this year",
+ "home_text": "Each one has a summary, the story in STAR form (situation, task, action, result), three Leadership Principles with a reason, and links to the work. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+ "agent_head": "Jane Doe is an SDE. Projects are listed oldest first. Each has a summary, STAR, Leadership Principles and links.",
+ "projects": [
+  {
+   "id": "project-1",
+   "title": "Lorem ipsum project 1",
+   "short": "Project 1",
+   "when": "Q1 2026",
+   "span": "Jan to Mar 2026",
+   "icon": "app",
+   "tags": [
+    "Lorem",
+    "Ipsum",
+    "Dolor"
+   ],
+   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "S": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "T": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "A": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "R": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "lps": [
+    [
+     "Dive Deep",
+     "Lorem ipsum dolor sit amet."
+    ],
+    [
+     "Ownership",
+     "Consectetur adipiscing elit."
+    ],
+    [
+     "Deliver Results",
+     "Sed do eiusmod tempor."
+    ]
+   ],
+   "arts": [
+    [
+     "Design doc (placeholder)",
+     "https://example.com/doc-1"
+    ],
+    [
+     "Dashboard (placeholder)",
+     "https://example.com/dash-1"
+    ]
+   ],
+   "collaborators": [
+    {
+     "name": "Alex Example",
+     "role": "Lorem ipsum dolor sit amet."
+    },
+    {
+     "name": "Sam Sample",
+     "role": "Consectetur adipiscing elit."
+    }
+   ],
+   "crs": [
+    "CR-0000001",
+    "CR-0000002",
+    "CR-0000003"
+   ],
+   "rng": [
+    "2026-01-05",
+    "2026-03-20"
+   ]
+  },
+  {
+   "id": "project-2",
+   "title": "Lorem ipsum project 2",
+   "short": "Project 2",
+   "when": "Q2 2026",
+   "span": "Apr to Jun 2026",
+   "icon": "chart",
+   "tags": [
+    "Lorem",
+    "Ipsum",
+    "Dolor"
+   ],
+   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "S": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "T": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "A": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "R": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "lps": [
+    [
+     "Dive Deep",
+     "Lorem ipsum dolor sit amet."
+    ],
+    [
+     "Ownership",
+     "Consectetur adipiscing elit."
+    ],
+    [
+     "Deliver Results",
+     "Sed do eiusmod tempor."
+    ]
+   ],
+   "arts": [
+    [
+     "Design doc (placeholder)",
+     "https://example.com/doc-2"
+    ],
+    [
+     "Dashboard (placeholder)",
+     "https://example.com/dash-2"
+    ]
+   ],
+   "collaborators": [
+    {
+     "name": "Alex Example",
+     "role": "Lorem ipsum dolor sit amet."
+    },
+    {
+     "name": "Sam Sample",
+     "role": "Consectetur adipiscing elit."
+    }
+   ],
+   "crs": [
+    "CR-0000004",
+    "CR-0000005"
+   ],
+   "rng": [
+    "2026-04-02",
+    "2026-06-25"
+   ]
+  },
+  {
+   "id": "project-3",
+   "title": "Lorem ipsum project 3",
+   "short": "Project 3",
+   "when": "Q3 2026",
+   "span": "Jul to Sep 2026",
+   "icon": "shield",
+   "tags": [
+    "Lorem",
+    "Ipsum",
+    "Dolor"
+   ],
+   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "S": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "T": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "A": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "R": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "lps": [
+    [
+     "Dive Deep",
+     "Lorem ipsum dolor sit amet."
+    ],
+    [
+     "Ownership",
+     "Consectetur adipiscing elit."
+    ],
+    [
+     "Deliver Results",
+     "Sed do eiusmod tempor."
+    ]
+   ],
+   "arts": [
+    [
+     "Design doc (placeholder)",
+     "https://example.com/doc-3"
+    ],
+    [
+     "Dashboard (placeholder)",
+     "https://example.com/dash-3"
+    ]
+   ],
+   "collaborators": [
+    {
+     "name": "Alex Example",
+     "role": "Lorem ipsum dolor sit amet."
+    },
+    {
+     "name": "Sam Sample",
+     "role": "Consectetur adipiscing elit."
+    }
+   ],
+   "crs": [
+    "CR-0000006"
+   ],
+   "rng": [
+    "2026-07-06",
+    "2026-09-18"
+   ]
+  },
+  {
+   "id": "project-4",
+   "title": "Lorem ipsum project 4",
+   "short": "Project 4",
+   "when": "Q4 2026",
+   "span": "Oct to Nov 2026",
+   "icon": "flow",
+   "tags": [
+    "Lorem",
+    "Ipsum",
+    "Dolor"
+   ],
+   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "S": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "T": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "A": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "R": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "lps": [
+    [
+     "Dive Deep",
+     "Lorem ipsum dolor sit amet."
+    ],
+    [
+     "Ownership",
+     "Consectetur adipiscing elit."
+    ],
+    [
+     "Deliver Results",
+     "Sed do eiusmod tempor."
+    ]
+   ],
+   "arts": [
+    [
+     "Design doc (placeholder)",
+     "https://example.com/doc-4"
+    ],
+    [
+     "Dashboard (placeholder)",
+     "https://example.com/dash-4"
+    ]
+   ],
+   "collaborators": [
+    {
+     "name": "Alex Example",
+     "role": "Lorem ipsum dolor sit amet."
+    },
+    {
+     "name": "Sam Sample",
+     "role": "Consectetur adipiscing elit."
+    }
+   ],
+   "crs": [],
+   "rng": [
+    "2026-10-05",
+    "2026-11-27"
+   ]
+  }
+ ],
+ "small": [
+  {
+   "when": "Apr to May",
+   "title": "Lorem ipsum small win",
+   "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+   "links": [
+    [
+     "CR-0000007",
+     "https://example.com/reviews/CR-0000007"
+    ]
+   ]
+  },
+  {
+   "when": "Sep",
+   "title": "Dolor sit amet small win",
+   "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+   "links": []
+  }
+ ]
+}

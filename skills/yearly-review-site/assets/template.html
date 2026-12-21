@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearly review {{YEAR}}: {{OWNER}}</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('yr-theme')||'dark'}catch(e){}</script>
+<style>
+:root{--page:#000;--bg:#0b0b0c;--panel:#111113;--card:#111113;--line:#2a2a2c;--text:#f5f1e8;--mute:#9a9a9a;--lab:#dcff5c;--link:#dcff5c;--inkbg:#f5f1e8;--inkfg:#111;--btn:#161617;--btnb:#2f2f31;--input:#161617;--sbt:#3a3a3d;--sbh:#56565a;--sbk:#000;--cal0:#101a13;
+--lime:#dcff5c;--pink:#ee5fae;--lilac:#c3b2ff;--orange:#f07a3b;--blue:#2d35f0;color-scheme:dark}
+[data-theme=light]{--page:#efeadf;--bg:#fffdf8;--panel:#f6f2e8;--card:#fffdf8;--line:#d8d0bd;--text:#17171a;--mute:#6a665c;--lab:#4a6200;--link:#3d5200;--inkbg:#17171a;--inkfg:#fffdf8;--btn:#fffdf8;--btnb:#cfc6b0;--input:#fff;--sbt:#bdb5a2;--sbh:#9a9280;--sbk:#e6e0d0;--cal0:#e6e1d3;color-scheme:light}
+*{box-sizing:border-box;margin:0;scrollbar-width:thin;scrollbar-color:var(--sbt) var(--sbk)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:var(--sbk)}
+*::-webkit-scrollbar-thumb{background:var(--sbt);border-radius:8px;border:2px solid var(--sbk)}
+*::-webkit-scrollbar-thumb:hover{background:var(--sbh)}
+*::-webkit-scrollbar-corner{background:var(--sbk)}
+html,body{height:100%;background:var(--page)}
+body{color:var(--text);font:15px/1.55 ui-sans-serif,-apple-system,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:260px minmax(0,1fr) 370px;overflow:hidden}
+aside,main{height:100vh;overflow-y:auto}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.big{font-family:"Arial Black","Helvetica Neue",Impact,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.95}
+/* index */
+#idx{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px}
+#idx .hd{display:flex;justify-content:space-between;align-items:flex-start;padding:0 8px}
+#idx h1{font-size:20px;line-height:1.05}
+#idx h1 em{font-style:normal;color:var(--lab)}
+#theme{font-size:11px;padding:4px 10px}
+#idx .sub{padding:6px 8px 12px;font-size:12px;color:var(--mute)}
+#idx .grp{font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lab);margin:14px 8px 4px}
+#idx a{display:block;padding:7px 10px;border-radius:9px;color:var(--text);font-size:13.5px;cursor:pointer;line-height:1.3}
+#idx a .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+#idx a:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}
+#idx a.on{background:var(--inkbg);color:var(--inkfg);font-weight:700}
+#idx a .n{display:block;font:10px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--mute);margin-top:2px}
+#idx a.on .n{color:var(--inkfg);opacity:.7}
+#idx a .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);visibility:hidden;flex:none}
+#idx a.has .dot{visibility:visible}
+/* center */
+main{padding:28px 40px 60px;background:var(--page)}
+.wrap{max-width:860px;margin:0 auto}
+.pg{display:none}.pg.on{display:block}
+.top h2{font-family:"Arial Black","Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.02;font-size:36px;margin:8px 0 10px}
+.tags i{font:11px ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--inkbg);color:var(--inkfg);border-radius:99px;padding:3px 10px;margin-right:6px}
+.sumrow{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:20px 0 6px;align-items:start}
+.sumrow{container-type:inline-size}
+.sumrow:has(.imgs.one){grid-template-columns:minmax(0,1fr) 270px}
+@container (max-width:600px){.sumrow:has(.imgs.one){grid-template-columns:1fr}}
+.sum{background:var(--lime);color:#111;border-radius:26px;padding:20px 22px}
+.sum .mono{color:#333}
+.sum p{font-size:17px;line-height:1.45;margin-top:6px;font-weight:600}
+.sum.big1{margin-top:18px}
+.imgs{display:grid;gap:12px}
+.imgs figure{margin:0}
+.imgs.multi{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.imgs.multi img{width:100%;height:190px;object-fit:contain;background:var(--card);cursor:zoom-in}
+.imgs.one img{cursor:zoom-in}
+.imgs.multi figcaption{min-height:3.2em}
+#lb{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+#lb.on{display:flex}#lb img{max-width:96vw;max-height:92vh;border-radius:10px;background:#fff}
+.imgs img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+.artfig{border-radius:16px;overflow:hidden;border:1px solid var(--line)}.artfig svg{display:block;width:100%;height:auto}
+.play{position:relative;display:block}.play i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#111c;color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px}
+.imgs figcaption .srcl{color:var(--link);margin-left:4px}
+.imgs figcaption{font-size:11px;color:var(--mute);margin-top:4px}
+.lab{margin:26px 0 8px;color:var(--lab)}
+.star{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.st:nth-child(3),.st:nth-child(4){grid-column:1/-1}
+.st b{font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+[data-theme=light] .st b{color:#b3267a}
+.st:nth-child(2) b{color:#8a73ee}.st:nth-child(3) b{color:#d9611a}.st:nth-child(4) b{color:var(--lab)}
+.st p{margin-top:6px;font-size:14.5px}
+.lps{list-style:none;padding:0;display:grid;gap:8px}
+.lps li{border:2px solid var(--text);border-radius:20px;padding:11px 16px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.lps b{font-family:"Arial Black",sans-serif;letter-spacing:-.02em;font-size:15px;min-width:230px}
+.lps span{color:var(--mute);font-size:14px}
+.arts,.how{padding-left:20px;display:grid;gap:5px}
+.arts{columns:2;display:block}.arts li{margin-bottom:5px;break-inside:avoid}
+.arts a,.how a{color:var(--link)}
+.how b{color:var(--lab)}
+.pager{display:flex;justify-content:space-between;margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+button{font:inherit;font-size:13px;color:var(--text);background:var(--btn);border:1px solid var(--btnb);border-radius:99px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--text)}
+button.pri{background:var(--inkbg);color:var(--inkfg);border-color:var(--inkbg);font-weight:700}
+.hello{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin:16px 0}
+.hello b{font-family:"Arial Black",sans-serif}
+.hello ul{margin:8px 0 10px 18px}.hello a{color:var(--link);cursor:pointer;text-decoration:underline}
+#viewall{display:none}
+.navbtns{display:flex;flex-wrap:wrap;gap:6px;margin:0 8px 8px}
+#homebtn{display:inline-flex;align-items:center;gap:6px}
+.icn{width:18px;height:18px;display:block}
+#homebtn .icn{width:15px;height:15px}
+#idx a{display:flex;gap:10px;align-items:flex-start}
+#idx a .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--lab);margin-top:1px}
+#idx a.on .ic{background:color-mix(in srgb,var(--inkfg) 14%,transparent);color:var(--inkfg)}
+#idx a .tx{min-width:0;flex:1}
+.agentbox{margin:12px 0}.agentbox p{margin:6px 0 10px}.agentbox .btnrow{display:flex;gap:8px;flex-wrap:wrap}.agentbox .status{display:block;margin-top:8px;font-size:12px;opacity:.7}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+.gt{border-radius:22px;padding:16px;color:#111;display:flex;flex-direction:column;gap:6px}
+.gt .gi{width:46px;height:46px;border-radius:50%;background:#111;color:#f5f1e8;display:grid;place-items:center}
+.gt .gi .icn{width:24px;height:24px}
+.gt b{font:900 15px "Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.gt p{font-size:13.5px;line-height:1.4}
+.gt button{align-self:flex-start;margin-top:6px;background:#111;color:#f5f1e8;border-color:#111}
+.gt.lime{background:var(--lime)}.gt.pink{background:var(--pink)}.gt.lilac{background:var(--lilac)}
+.collab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wc p{margin:0 0 10px;line-height:1.55}.wc .sub{margin-top:14px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pchip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 2px;font:11px ui-monospace,Menlo,monospace;color:var(--mute)}.pchip .av{width:20px;height:20px;border-radius:50%;object-fit:cover;display:block}.pchip .ini{display:grid;place-items:center;background:var(--pink);color:#111;font:900 8px Arial,sans-serif}.pchip.gone{opacity:.7}.pchip.gone .av{filter:grayscale(1)}
+.cb{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.cb .av{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;display:block}
+.cb .ini{display:grid;place-items:center;background:var(--pink);color:#111;font:900 15px "Arial Black",sans-serif}
+.cb b{font:900 14px "Arial Black",sans-serif;letter-spacing:-.02em}.cb .al{font:11px ui-monospace,Menlo,monospace;color:var(--mute)}
+.cb .tc{font:10px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--orange);color:#111;border-radius:99px;padding:1px 7px;margin-left:4px}
+.cb.gone{opacity:.7}.cb.gone .av{filter:grayscale(1)}
+.cb .tc.off{background:var(--mute);color:var(--page)}
+.cb p{font-size:12.5px;color:var(--mute);margin:2px 0 0;line-height:1.35}
+.chats{padding-left:18px;display:grid;gap:6px;font-size:13.5px}.chats a{color:var(--link)}.chats .who{color:var(--mute)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin-top:14px}
+.pcard>.lab{margin:0 0 10px}
+details.fold>summary{cursor:pointer;list-style:none}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .lab{margin:0;display:block}details.fold>summary .lab::after{content:" +";color:var(--pink)}details.fold[open]>summary .lab::after{content:" -"}
+details.fold[open]>summary{margin-bottom:10px}
+/* small wins */
+.wins{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;gap:18px;align-items:stretch}
+.win .art{width:230px;flex:none;border-radius:14px;overflow:hidden;align-self:flex-start}
+.win .art svg{display:block;width:100%;height:auto}
+.win .tx{display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 0;min-width:0;justify-content:center}
+.win b{font:900 17px "Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.2}
+.win p{font-size:14px;color:var(--text);margin-bottom:4px}
+.win .k{font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lab);margin-top:4px}
+.win .wl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px}
+.win .wl a{color:var(--link)}
+/* right */
+#right{background:var(--panel);border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px}
+.wc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:11px}
+.wc .chips{display:flex;gap:6px;flex-wrap:wrap}
+.wc .chips button{font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:5px 11px}
+.wc .chips button.on{background:var(--inkbg);color:var(--inkfg);border-color:var(--inkbg)}
+.wc .head{display:flex;gap:12px;align-items:center}
+.wc .avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--pink),var(--blue) 60%,var(--lime));display:grid;place-items:center;color:#fff;font-size:22px;flex:none}
+.wc .head h1{font-size:26px;line-height:1}
+.wc .who{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;font:12px ui-monospace,Menlo,monospace}
+.wc .pill{background:var(--inkbg);color:var(--inkfg);border-radius:99px;padding:3px 10px;font:11px ui-monospace,Menlo,monospace}
+.wc .tile{border-radius:20px;padding:12px;color:#111;position:relative;overflow:hidden}
+.wc .row2{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
+.wc .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.wc .tile .mono{color:#111;opacity:.85;font-size:10px;letter-spacing:.1em}
+.wc .num{font-size:50px;margin-top:12px}
+.wc .sub{font-weight:800;font-size:14px;margin-top:3px;letter-spacing:-.02em}
+.wc .delta{font:10px ui-monospace,Menlo,monospace;margin-top:4px;opacity:.85}
+.wc .bars{display:flex;align-items:flex-end;gap:3px;height:42px;margin-top:9px;border-bottom:2px dashed #0006}
+.wc .bars i{flex:1;background:#7a8f32;border-radius:3px 3px 0 0;min-height:4px}
+.wc .bars i.hi{background:#111}
+.wc .dots{display:flex;gap:4px;margin-top:10px}
+.wc .dots b{flex:1;height:16px;border-radius:7px;background:#0003}
+.wc .dots b.on{background:#111}
+.wc .val{font-size:22px;margin-top:20px}
+.wc .row3 .sub{font-size:11px}
+.wc .star{position:absolute;right:8px;top:6px;font-size:26px;line-height:1;display:block;background:none;border:0;padding:0}
+.wc .lang{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
+.wc .seg{display:flex;height:28px;border-radius:7px;overflow:hidden;margin-top:6px}
+.wc .seg i{display:block}
+.wc .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:6px}
+.wc .legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.wc .power{border:2px solid var(--text);border-radius:20px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.wc .power .big{font-size:22px}
+.wc .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:var(--mute);text-align:center}
+.wc .stats b{display:block;color:var(--text);font:900 17px "Arial Black",Impact,sans-serif;letter-spacing:-.03em}
+.wc .cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:2px}
+.wc .cal u{aspect-ratio:1;border-radius:2px;background:var(--cal0);display:block}
+.wc .cal u.l1{background:#17452a}.wc .cal u.l2{background:#1f7a41}.wc .cal u.l3{background:#2fbf5f}.wc .cal u.l4{background:#4dff86}
+[data-theme=light] .wc .cal u.l1{background:#b5e3c3}[data-theme=light] .wc .cal u.l2{background:#6fc58c}[data-theme=light] .wc .cal u.l3{background:#2fa35a}[data-theme=light] .wc .cal u.l4{background:#16803f}
+.wc .cal u.dim{opacity:.22}.wc .cal u.fut{background:transparent}
+.wc .foot{display:flex;justify-content:space-between;align-items:center;font:11px ui-monospace,Menlo,monospace}
+.wc .foot small{font-size:9px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;text-align:right;max-width:150px}
+.wc .chips button.pm::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pink);margin-left:5px;vertical-align:middle}
+.wc .cal u.pj{outline:1.5px solid var(--pink);outline-offset:-1px}
+#wcr .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.wc .scope{font-size:11.5px;color:var(--mute);line-height:1.4}
+.lime{background:var(--lime)}.pink{background:var(--pink)}.lilac{background:var(--lilac)}.orange{background:var(--orange)}.blue{background:var(--blue);color:#f5f1e8}
+.wc .tile.blue .mono{color:#f5f1e8}
+.crlinks{display:none}.crlinks.on{display:block}
+.crlinks .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font:11px ui-monospace,Menlo,monospace;border-radius:99px;padding:3px 9px;color:#111;text-decoration:none}
+.chip.lime{background:var(--lime)}.chip.orange{background:var(--orange)}.chip.lilac{background:var(--lilac)}
+.none{font-size:12px;color:var(--mute)}
+.fb{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.fb h3{font:900 16px "Arial Black",sans-serif;letter-spacing:-.02em}
+.fb .where{color:var(--lab);font-size:13px;font-weight:700}
+.fb input,.fb textarea,.fb select{width:100%;font:inherit;font-size:13.5px;color:var(--text);background:var(--input);border:1px solid var(--btnb);border-radius:12px;padding:8px 10px}
+.fb textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#status{font-size:12px;color:var(--mute);min-height:15px}
+@media print{body{display:block;overflow:visible}aside{display:none}.pg{display:block!important;page-break-after:always}}
+</style></head><body>
+<aside id="idx"><div class="hd"><h1>Yearly <em>review</em></h1><button id="theme" title="Switch theme">Light</button></div><div class="sub">{{OWNER}} · {{YEAR}}</div><div class="navbtns"><button id="viewall" class="pri">Check out all projects</button></div>
+<a data-id="home"><span class="ic">{{HOMEICON}}</span><span class="tx"><span class="t">Start here<span class="dot"></span></span><span class="n">Overview of the year</span></span></a>
+{{INDEX}}
+</aside>
+<main><div class="wrap" id="content">
+{{CENTER}}
+</div></main>
+<aside id="right">
+<div class="wc" id="wc">
+<div class="chips" id="wchips"></div>
+<div class="head"><div class="avatar big">{{INITIALS}}</div><div><h1 class="big" id="wtitle"></h1><div class="who"><span>@{{HANDLE}}</span><span class="pill" id="wpill"></span></div></div></div>
+<div class="row2">
+<section class="tile lime"><div class="mono">CRs merged</div><div class="num big" id="crv"></div><div class="sub" id="crs"></div><div class="delta" id="crd"></div><div class="bars" id="crbars"></div></section>
+<section class="tile pink"><div class="mono">Day streak</div><div class="num big" id="stv"></div><div class="sub" id="sts"></div><div class="dots" id="dots"></div></section>
+</div>
+<div class="row3">
+<section class="tile lilac"><div class="mono" id="k3l"></div><div class="val big" id="k3v"></div><div class="sub" id="k3s"></div></section>
+<section class="tile orange"><div class="mono">Best day</div><div class="val big" id="k4v"></div><div class="sub" id="k4s"></div></section>
+<section class="tile blue"><div class="mono">Lines changed</div><span class="star">&#10022;</span><div class="val big" id="k5v"></div><div class="sub" id="k5s"></div></section>
+</div>
+<div><div class="lang"><span class="mono">Languages</span><span class="big" id="pkgtop" style="font-size:17px"></span></div><div class="seg" id="seg"></div><div class="legend" id="legend"></div></div>
+<div class="power"><span class="mono">Power level</span><span class="big" id="level"></span></div>
+<div class="stats" id="wstats"></div>
+<div class="cal" id="cal"></div>
+<div class="foot"><span id="period"></span><small>authored commits, data as of {{DATA_AS_OF}}</small></div>
+<div class="scope" id="scope"></div><div id="wcr"></div>
+</div>
+{{CARDS}}
+</aside>
+<div id="lb"><img alt=""></div>
+<script>
+const REVIEWERS={{REVIEWERS}};const PH={{PHOTOS}};const DATA={{DATA}};const ORDER={{ORDER}};const WD={{WRAPPED}};
+const KEY='yearly-review-{{YEAR}}';
+function LSg(k){try{return localStorage.getItem(k)}catch(e){return null}}function LSs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const AGENT={{AGENT}};
+let cur='home';
+const $=s=>document.querySelector(s);const $i=id=>document.getElementById(id);
+const title=id=>id==='home'?'Start here':DATA[id].title;
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;LSs('yr-theme',t);$('#theme').textContent=t==='dark'?'Light':'Dark'}
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme(document.documentElement.dataset.theme||'dark');
+/* CR stats card: month stats (same maths as the wrapped page), with this project's code reviews marked */
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const Y=WD.year,TODAY=new Date(WD.fetched+"T00:00:00"),LASTM=TODAY.getMonth();
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd=s=>new Date(s+"T00:00:00");
+const level=cw=>cw<2?"Rookie":cw<6?"Builder":cw<12?"Shipper":"Rocket";
+const kf=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
+const CRD={};WD.commits.forEach(c=>{if(c.cr)(CRD[c.cr]=CRD[c.cr]||[]).push(c.date)});
+let wsel=-1;
+function monthRange(m){const s=new Date(Y,m,1);let e=new Date(Y,m+1,0);if(e>TODAY)e=TODAY;return [s,e]}
+function projMonths(meta){const o=new Set();if(meta.rng){const a=pd(meta.rng[0]),b=pd(meta.rng[1]);for(let m=0;m<=LASTM;m++){if(a<=new Date(Y,m+1,0)&&b>=new Date(Y,m,1))o.add(m)}}
+  (meta.crs||[]).forEach(c=>(CRD[c]||[]).forEach(d=>o.add(+d.slice(5,7)-1)));return [...o].sort((x,y)=>x-y)}
+/* open on the project's start month, the same month as its heading in the left list */
+function defaultMonth(id){if(id==='home'||id==='small')return -1;const m=DATA[id];if(m.whole)return -2;if(m.rng){const a=pd(m.rng[0]);return Math.min(LASTM,a.getMonth())}const pm=projMonths(m);return pm.length?pm[0]:-1}
+const mm=(d,m)=>d.slice(5,7)===String(m+1).padStart(2,'0');
+function renderWC(id){
+  const meta=DATA[id]||{crs:[]},set=new Set(meta.crs||[]),pj=wsel===-2,yr=wsel===-1,pm=(id==='home'||id==='small')?[]:projMonths(meta);
+  let r,cs;
+  const pkgSet=new Set(meta.pkgs||[]);
+  if(pj){cs=WD.commits.filter(c=>set.has(c.cr)||pkgSet.has(c.pkg));const d0=cs.map(c=>c.date).sort();r=d0.length?[pd(d0[0]),pd(d0[d0.length-1])]:[new Date(Y,0,1),TODAY]}
+  else{r=yr?[new Date(Y,0,1),TODAY]:monthRange(wsel);cs=WD.commits.filter(c=>c.date>=iso(r[0])&&c.date<=iso(r[1]))}
+  const ds=Math.max(1,Math.round((r[1]-r[0])/864e5)+1),wk=Math.max(1,ds/7);
+  const dayc={};cs.forEach(c=>dayc[c.date]=(dayc[c.date]||0)+1);
+  const pjd={};WD.commits.forEach(c=>{if(set.has(c.cr))pjd[c.date]=1});
+  const crs=new Set(cs.filter(c=>c.cr).map(c=>c.cr));
+  $i('wchips').innerHTML=(meta.whole?'<button data-m="-2">Project</button>':'')+'<button data-m="-1">'+Y+'</button>'+MS.slice(0,LASTM+1).map((x,i)=>'<button data-m="'+i+'" class="'+(pm.includes(i)?'pm':'')+'">'+x+'</button>').join('');
+  $i('wchips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===wsel));
+  $i('wtitle').textContent=pj?(meta.short||'Project'):yr?('My '+Y):(MS[wsel]+' '+Y);
+  $i('wpill').textContent=cs.length+' commits';
+  $i('crv').textContent=crs.size;$i('crs').textContent=(crs.size/wk).toFixed(1)+' / week';$i('crd').textContent='over '+wk.toFixed(1)+' weeks ('+ds+' days)';
+  let bars=[];
+  if(yr||pj){for(let m=(pj?r[0].getMonth():0);m<=(pj?r[1].getMonth():LASTM);m++)bars.push(new Set(cs.filter(c=>c.cr&&mm(c.date,m)).map(c=>c.cr)).size)}
+  else{for(let d=new Date(r[0]);d<=r[1];d.setDate(d.getDate()+7)){const e=new Date(d);e.setDate(e.getDate()+6);const a=iso(d),b=iso(e>r[1]?r[1]:e);bars.push(new Set(cs.filter(c=>c.cr&&c.date>=a&&c.date<=b).map(c=>c.cr)).size)}}
+  const mx=Math.max(1,...bars),hi=bars.indexOf(Math.max(...bars));
+  $i('crbars').innerHTML=bars.map((v,i)=>'<i class="'+(i===hi?'hi':'')+'" style="height:'+Math.max(4,v/mx*100)+'%" title="'+v+' CRs"></i>').join('');
+  let best=0,c2=0;for(let d=new Date(r[0]);d<=r[1];d.setDate(d.getDate()+1)){if(dayc[iso(d)]){c2++;best=Math.max(best,c2)}else c2=0}
+  $i('stv').textContent=best;$i('sts').textContent=(best===1?'day':'days')+' in a row'+((yr||pj)?' (longest)':'');
+  const l7=[];for(let i=6;i>=0;i--){const d=new Date(r[1]);d.setDate(d.getDate()-i);l7.push(!!dayc[iso(d)])}
+  $i('dots').innerHTML=l7.map(v=>'<b class="'+(v?'on':'')+'"></b>').join('');
+  const top=Object.entries(dayc).sort((a,b)=>b[1]-a[1])[0];
+  if(yr||pj){const per=MS.map((_,m)=>cs.filter(c=>mm(c.date,m)).length);const b=per.indexOf(Math.max(...per));$i('k3l').textContent='Best month';$i('k3v').textContent=MS[b];$i('k3s').textContent=per[b]+' commits'}
+  else{$i('k3l').textContent='Busiest day';const d=top?pd(top[0]):null;$i('k3v').textContent=d?MS[d.getMonth()]+' '+d.getDate():'n/a';$i('k3s').textContent=top?top[1]+' commits':''}
+  const wd=[0,0,0,0,0,0,0];cs.forEach(c=>wd[pd(c.date).getDay()]++);const bw=wd.indexOf(Math.max(...wd));
+  $i('k4v').textContent=cs.length?DAYN[bw].slice(0,3):'n/a';$i('k4s').textContent=cs.length?wd[bw]+' commits':'';
+  $i('k5v').textContent=kf(cs.reduce((p,c)=>p+c.changes,0));$i('k5s').textContent=cs.reduce((p,c)=>p+c.files,0)+' files';
+  const pk={};cs.forEach(c=>Object.entries(c.langs).forEach(([l,n])=>pk[l]=(pk[l]||0)+n));
+  const tp=Object.entries(pk).sort((a,b)=>b[1]-a[1]),tot=tp.reduce((p,c)=>p+c[1],0)||1;
+  const cols=["var(--lime)","var(--pink)","var(--lilac)","var(--orange)","#666"];
+  const shown=tp.slice(0,4),rest=tp.slice(4).reduce((p,c)=>p+c[1],0);const segs=shown.map((s,i)=>[s[0],s[1],cols[i]]);if(rest)segs.push(["Other",rest,cols[4]]);
+  $i('pkgtop').textContent=tp.length?tp[0][0]:'n/a';
+  $i('seg').innerHTML=segs.map(s=>'<i style="width:'+s[1]/tot*100+'%;background:'+s[2]+'"></i>').join('');
+  $i('legend').innerHTML=segs.map(s=>'<span style="--c:'+s[2]+'">'+s[0]+' '+Math.max(1,Math.round(s[1]/tot*100))+'%</span>').join('');
+  $i('level').textContent=level(cs.length/wk);
+  $i('wstats').innerHTML=[[tp.length,'languages'],[Object.keys(dayc).length,'active days'],[(cs.length/wk).toFixed(1),'commits / week']].map(s=>'<div><b>'+s[0]+'</b>'+s[1]+'</div>').join('');
+  const s0=new Date(Y,0,1);s0.setDate(s0.getDate()-s0.getDay());let h='';
+  for(let d=new Date(s0);d<=new Date(Y,11,31);d.setDate(d.getDate()+1)){const k=iso(d);
+    const nn=(CNT[k]||0),inY=d.getFullYear()===Y;const lv=nn===0?0:nn<2?1:nn<5?2:nn<10?3:4;
+    const out=!inY||d>TODAY?' fut':(!yr&&!pj&&(d<r[0]||d>r[1]))?' dim':'';h+='<u class="l'+lv+out+(pjd[k]?' pj':'')+'" title="'+k+': '+nn+' commits'+(pjd[k]?' (this project)':'')+'"></u>'}
+  $i('cal').style.gridTemplateColumns='repeat('+Math.ceil((new Date(Y,11,31)-s0)/864e5/7+0.001)+', 1fr)';$i('cal').innerHTML=h;
+  $i('period').textContent='■ '+(pj?MS[r[0].getMonth()]+' to '+MS[r[1].getMonth()]+' '+Y:yr?'Jan 1 to '+MS[TODAY.getMonth()]+' '+TODAY.getDate()+', '+Y:MS[wsel]+' '+Y);
+  /* this project's code reviews */
+  const ids=[...set],link=c=>'{{CR_BASE}}'+c;
+  const chip=(c,cl)=>'<a class="chip '+cl+'" href="'+link(c)+'" target="_blank" rel="noopener">'+c+'</a>';
+  const inM=ids.filter(c=>(CRD[c]||[]).some(d=>d>=iso(r[0])&&d<=iso(r[1]))),notIn=ids.filter(c=>!CRD[c]);
+  let w='';
+  if(!ids.length){$i('scope').textContent=(id==='home'||id==='small')?'Everything I merged '+(yr?'in '+Y+'.':'in '+MS[wsel]+'.'):'No code reviews for this project. This is my overall activity for the month.'}
+  else{
+    if(pj){$i('scope').textContent=cs.length+' commits and '+crs.size+' code reviews merged across the front end and back end pipelines together, the whole project.'}else
+    $i('scope').textContent=inM.length?inM.length+' of the '+crs.size+' code reviews merged '+(yr?'this year':'in '+MS[wsel])+' belong to this project.':'None of this project\'s code reviews merged '+(yr?'this year':'in '+MS[wsel])+'. Pick a month marked with a dot.';
+    w='<div class="mono">This project, '+(pj?'all months':yr?Y:MS[wsel])+'</div><div class="chips">'+(inM.slice(0,14).map(c=>chip(c,'lime')).join('')||'<span class="none">None merged in this period.</span>')+(inM.length>14?'<span class="none">and '+(inM.length-14)+' more</span>':'')+'</div>';
+    if(notIn.length&&!pj)w+='<div class="mono" style="margin-top:8px">Linked, not in my commits (reviews, drafts, or newer than {{DATA_AS_OF}})</div><div class="chips">'+notIn.map(c=>chip(c,'lilac')).join('')+'</div>';
+  }
+  if(meta.note)$i('scope').textContent+=' '+meta.note;
+  $i('wcr').innerHTML=w;
+}
+const CNT={};WD.commits.forEach(c=>CNT[c.date]=(CNT[c.date]||0)+1);
+$i('wchips').onclick=e=>{const b=e.target.closest('button');if(b){wsel=+b.dataset.m;renderWC(cur)}};
+/* reviewer view: ?reviewer=<alias> shows only what is related to that person. A view filter, not access control. */
+function rvFrom(s){try{return (new URLSearchParams(s).get('reviewer')||'').toLowerCase()}catch(e){return ''}}
+let RV=rvFrom(location.search);
+if(!RV){try{const r=new URL(document.referrer);RV=rvFrom(r.search)}catch(e){}}
+if(!RV){try{const m=/reviewer=([\w.-]+)/.exec(window.name||'');if(m)RV=m[1].toLowerCase()}catch(e){}}
+let REV=REVIEWERS[RV]||null;let filtered=!!REV;
+const ALLIDS=['home','small'].concat(Object.keys(DATA).filter(k=>k!=='home'&&k!=='small'));
+function okProj(id){if(!filtered||REV.projects==='*')return true;return REV.projects.includes(id)}
+function okWin(i){if(!filtered||REV.wins==='*')return true;return REV.wins.includes(i)}
+function okId(id){if(id==='home')return true;if(id==='small')return !filtered||REV.wins==='*'||REV.wins.length>0;return okProj(id)}
+function eff(){return ORDER.filter(okId)}
+function applyFilter(){
+  document.querySelectorAll('#idx a').forEach(a=>{a.style.display=okId(a.dataset.id)?'':'none'});
+  document.querySelectorAll('#idx .grp').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(n.tagName==='A'&&n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+  document.querySelectorAll('.win').forEach(w=>{w.style.display=okWin(+w.dataset.win)?'':'none'});
+  $i('viewall').style.display=filtered?'block':'none';
+  const h=$i('hello');
+  if(filtered){const ids=eff().filter(x=>x!=='home'&&x!=='small');const nw=document.querySelectorAll('.win').length&&[...document.querySelectorAll('.win')].filter(w=>w.style.display!=='none').length;
+    h.innerHTML='<div class="hello"><b>Hi '+REV.name.split(' ')[0]+'.</b> This is my {{YEAR}} yearly review, trimmed to the work we touched together: '+(ids.length?ids.length+' project'+(ids.length>1?'s':''):'no full projects')+(nw?(ids.length?' and ':'')+nw+' small win'+(nw>1?'s':''):'')+'. Pick one in the list on the left to read the summary, the story and the links. The card on the right shows the code reviews behind it. Please give your feedback on the annual review page: <a href="{{FEEDBACK_URL}}" target="_blank" rel="noopener">{{FEEDBACK_LABEL}}</a>. If you use an AI agent, scroll down to the &ldquo;Using an AI agent?&rdquo; card, which gives your agent the whole review as plain markdown.'+'<div style="margin-top:10px;text-align:right;font-size:11px;color:var(--mute)">If you want to check out all the projects I have worked on, click <a id="showall">Check out all projects</a>.</div></div>';
+    h.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>show(a.dataset.go));$i('showall').onclick=viewAll}
+  else if(RV&&!REV){h.innerHTML='<div class="hello">No personal view for <b>'+RV+'</b> yet, so this shows everything.</div>'}
+  else h.innerHTML='';
+  const pc=$i('pcount');if(pc){const n=eff().filter(x=>x!=='home'&&x!=='small').length;pc.textContent=n;$i('pword').textContent=n===1?'project':'projects';$i('prange').style.display=filtered?'none':''}}
+function setReviewer(a){a=(a||'').toLowerCase().trim();const m=$i('aliasmsg');if(REVIEWERS[a]){REV=REVIEWERS[a];filtered=true;applyFilter();show('home');if(m)m.textContent='Showing '+REV.name+"'s projects."}else{if(m)m.textContent=a?'That alias is not on the list.':'Type your alias first.'}}
+if($i('aliasgo')){$i('aliasgo').onclick=()=>setReviewer($i('alias').value);$i('alias').onkeydown=e=>{if(e.key==='Enter')setReviewer($i('alias').value)}}
+function viewAll(){if(window.MAIN){window.open(window.MAIN,'_blank');return}filtered=false;const u=new URL(location.href);u.searchParams.delete('reviewer');try{history.replaceState(null,'',u.pathname+(u.search||'')+'#home')}catch(e){}applyFilter();show('home')}
+$i('viewall').onclick=viewAll;document.addEventListener('click',e=>{if(e.target.id==='guideall')viewAll()});
+/* navigation + feedback */
+function show(id){
+  if(!ORDER.includes(id)||!okId(id))id='home';cur=id;
+  document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('.crlinks').forEach(c=>c.classList.toggle('on',c.id==='card-'+id));
+  document.querySelectorAll('#idx a').forEach(a=>{a.classList.toggle('on',a.dataset.id===id);});
+  $('main').scrollTop=0;
+  history.replaceState(null,'','#'+id);
+  wsel=defaultMonth(id);
+  DATA.home=DATA.home||{short:'2026',span:'2026',crs:[],rng:['{{YEAR}}-01-01','{{YEAR}}-12-31']};
+  renderWC(id);
+}
+document.querySelectorAll('#idx a').forEach(a=>a.onclick=()=>show(a.dataset.id));
+document.querySelectorAll('.pager button').forEach(b=>b.onclick=()=>{const o=eff();show(o[o.indexOf(cur)+ +b.dataset.d]||cur)});
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;const o=eff();if(e.key==='ArrowRight')show(o[o.indexOf(cur)+1]||cur);if(e.key==='ArrowLeft')show(o[o.indexOf(cur)-1]||cur)});
+function agentDoc(){let m=AGENT.head;AGENT.secs.forEach(s=>{if(okId(s.id))m+=s.md});return m}
+function agentSay(t){$i('agentst').textContent=t}
+const AP='Below is the {{YEAR}} yearly review for {{OWNER}}, as markdown. Give me a short summary: the 5 biggest projects and why they mattered, then the strongest and weakest evidence you see. Then ask me what feedback I want to give.\n\n';
+async function agentCopy(t,ok){try{await navigator.clipboard.writeText(t);agentSay(ok)}catch(e){agentSay('Copy failed. Use Download .md instead.')}}
+$i('agentcopy').onclick=()=>agentCopy(AP+agentDoc(),'Copied. Paste it into your agent.');
+$i('agentmd').onclick=()=>agentCopy(agentDoc(),'Copied the markdown.');
+$i('agentdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([agentDoc()],{type:'text/markdown'}));a.download='yearly-review-{{YEAR}}.md';a.click();agentSay('Downloaded.')};
+document.querySelectorAll('img[data-ph]').forEach(i=>{i.src=PH[i.dataset.ph]});
+applyFilter();show(location.hash.slice(1)||'home');document.addEventListener('click',e=>{const im=e.target.closest('.imgs img,.win .art img');if(im){const lb=$i('lb');lb.querySelector('img').src=im.src;lb.classList.add('on')}else if(e.target.closest('#lb'))$i('lb').classList.remove('on')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$i('lb').classList.remove('on')});window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(id!==cur)show(id)});
+</script></body></html>

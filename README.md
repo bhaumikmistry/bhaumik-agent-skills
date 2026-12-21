@@ -143,6 +143,10 @@ Turns a played Arsenal fixture into a post on bhaumikmistry.com and a row on the
 
 Written after a pass over that blog found 28 posts whose Arteta quotes were every one of them invented.
 
+### yearly-review-site
+
+Builds a yearly review page as one self-contained HTML file: project list on the left, one project in the middle (summary, STAR, three Leadership Principles), commit and code review stats on the right, a small wins page and a markdown copy for AI agents. The skill holds the layout and writing format only. The sample is lorem ipsum with a made-up person, and a `check_clean.py` scan keeps names, emails and internal links out of it.
+
 ## Structure
 
 ```
@@ -170,6 +174,11 @@ skills/
 ├── arsenal-match-writeup/
 │   ├── SKILL.md            ← verify, write, update the tracker
 │   └── post-format.md      ← what a match post looks like
+├── yearly-review-site/
+│   ├── SKILL.md            ← flow, privacy rule
+│   ├── assets/             ← template.html, sample-data.json (lorem ipsum)
+│   ├── scripts/            ← build.py, check_clean.py
+│   └── references/         ← data schema, writing rules
 └── architecture-map/
     ├── SKILL.md            ← two-stage flow (knowledge doc → interactive page)
     ├── references/
